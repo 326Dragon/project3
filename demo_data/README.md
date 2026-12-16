@@ -1,6 +1,16 @@
 # Retrieval demo data
 
-> 本次提交核验说明：现有十张演示图片、`cases.json`、`reference.npz` 均已取得并用于真实测试。下述恢复流程的前置文件 `demo_data/data.csv` 和相邻教师工程中的 `demo_reference.npz` 未提供，`rebuild.py` 当前不能独立重建。不要删除现有数据后直接运行。根目录 20,000 条记录的 `data.csv` 不能直接替代缺失的十条恢复清单。原始说明另存于 `docs/ORIGINAL_DEMO_README.md`。
+## 直接运行演示
+
+仓库已包含 10 张图片、`cases.json` 和教师提供的 `reference.npz`。
+按[主 README](../README.md)放置课程权重后，可直接运行 `python test.py --check` 和双向检索命令。
+
+## 使用完整课程材料恢复演示数据
+
+下面保留课程的原始恢复流程。执行 `rebuild.py` 前需准备 `demo_data/data.csv`（10 条恢复清单）
+及项目相邻的 `openclip_teacher/runs/current/demo_reference.npz`。
+这两份恢复材料随课程原始材料获取，均需先核对是否齐全。仓库根目录的 `data.csv` 是完整的源记录表，
+恢复脚本读取的是 `demo_data/data.csv`。教学演示直接使用仓库已提交的数据文件。
 
 Five text-to-image and five image-to-text cases share ten local images and their caption+headline text. The cases are curated fine-tuned-model successes, not a full-dataset accuracy estimate. `test.py` calculates its own NumPy embeddings after the exercises are completed; `reference.npz` is an independent teacher FP32 reference.
 
