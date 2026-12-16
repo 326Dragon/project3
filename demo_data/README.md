@@ -9,8 +9,11 @@
 
 下面保留课程的原始恢复流程。执行 `rebuild.py` 前需准备 `demo_data/data.csv`（10 条恢复清单）
 及项目相邻的 `openclip_teacher/runs/current/demo_reference.npz`。
-这两份恢复材料随课程原始材料获取，均需先核对是否齐全。仓库根目录的 `data.csv` 是完整的源记录表，
-恢复脚本读取的是 `demo_data/data.csv`。教学演示直接使用仓库已提交的数据文件。
+执行前先确认手上已有这两份教师提供的材料。仓库根目录的 `data.csv` 是源记录表，
+恢复脚本读取的是 `demo_data/data.csv`。建议先用 `--root` 指定一个单独的输出目录，
+因为脚本会写入 `cases.json` 和 `reference.npz`。教学演示直接使用仓库已提交的数据文件。
+
+### 课程原始恢复流程
 
 Five text-to-image and five image-to-text cases share ten local images and their caption+headline text. The cases are curated fine-tuned-model successes, not a full-dataset accuracy estimate. `test.py` calculates its own NumPy embeddings after the exercises are completed; `reference.npz` is an independent teacher FP32 reference.
 

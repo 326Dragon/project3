@@ -32,7 +32,14 @@
 ## 安装与运行
 
 实测环境为 Apple Silicon Mac、Python 3.15.0、NumPy 2.5.5、Pillow 13.0.0。
-克隆仓库后，先按上节放置课程权重，再在仓库根目录执行以下命令。
+在终端克隆仓库：
+
+```bash
+git clone https://github.com/326Dragon/project3.git
+cd project3
+```
+
+按上节放置课程权重，再在仓库根目录执行以下命令。
 
 ```bash
 python3.15 -m venv .venv315
@@ -53,4 +60,6 @@ python test.py --image "demo_data/images/n24_017ea726-ccc3-5ace-840d-11dac408bbe
 | 文字找图片 | 5/5 个精选用例通过，熊猫文字查询返回最佳匹配图片路径 |
 | 图片找描述 | 5/5 个精选用例通过，熊猫图片查询返回对应 caption 和 headline |
 
-检索用例的候选库为课程提供的 10 对精选图文。
+检索用例的候选库为课程提供的 10 对精选图文。默认测试与两条演示命令均使用这套候选库。
+`--full-gallery` 另需课程完整图库的 `datasets/sources.csv`、图片文件及相邻教师项目的
+`openclip_teacher/runs/current/gallery.npz`，根目录的 `data.csv` 是源记录表。
